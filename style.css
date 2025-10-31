@@ -4,30 +4,100 @@
     box-sizing: border-box;
 }
 
+html {
+    height: 100%;
+}
+
 body {
     display: grid;
-    grid-template-columns: 250px 1fr;
-    background-color: white;
+    grid-template-columns: 300px 1fr;
+    background-color: red;
+    height: 100%;
 }
 
 aside {
         height: 100%;
-        background-color: blue;
+        background-color: #1992d4;
         color: white;
+        font-family: 'Roboto', sans-serif;
+        font-weight: 800;
 }
 
-.svg-icons {
+.aside-header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    padding: .6rem;
+    font-size: 32px;
+    cursor: pointer;
+}
+
+.aside-header:hover{
+    color: #e8e8e8;
+    transition: .5s;
+    fill: #e8e8e8;
+}
+.aside-header:hover *{
+    color: #e8e8e8;
+    transition: .5s;
+    fill: #e8e8e8;
+}
+
+
+aside ul li:hover * {
+    color: #e8e8e8;
+    transition: .5s;
+    fill: #e8e8e8;
+}
+
+.svg-icons, svg {
     fill: white;
+    cursor: pointer;
+}
+
+ul > li > a > svg {
+    width: 28px;
+    height: 28px;
+    margin-left: .2rem;
+}
+
+aside ul {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem;
+    width: 100%;
+    gap: 12px;
+}
+
+.settings {
+    margin-top: 2rem;
+}
+
+aside ul a {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    font-size: 18px;
 }
 
 ul, li, a {
     text-decoration: none;
     color: white;
     list-style: none;
+
 }
 
 main {
     background-color: white;
+    height: 100%;
+}
+
+main svg {
+    fill: black;
 }
 
 header {
@@ -35,8 +105,21 @@ header {
     flex-direction: column;
     gap: 16px;
     width: 100%;
-    border: 1px solid black;
     padding: .3rem 2rem .8rem 1rem;
+    box-shadow: 4px 4px 8px 0 rgba(0, 0, 0, 0.2), 6px 6px 20px 0 rgba(0, 0, 0, 0.19);
+    z-index: 10;
+    margin-bottom: .3rem;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 700;
+}
+
+header svg:hover {
+    opacity: 0.6;
+    transition: .5s;
+}
+
+header img {
+    cursor: pointer;
 }
 
 .first-row {
@@ -49,8 +132,11 @@ header {
 .first-row svg {
     width: 30px;
     height: 30px;
-    margin-right: .4rem;
+    margin-right: .6rem;
+    margin-left: 1rem;
 }
+
+
 
 .search-bar {
     display: flex;
@@ -61,10 +147,11 @@ header {
 
 input {
     width: 80%;
-    background-color: gray;
+    background-color: #e8e8e8;
     height: 30px;
     border-radius: 50px;
     border: none;
+    padding: 1rem;
 }
 
 .header-info {
@@ -72,6 +159,12 @@ input {
     flex-direction: row;
     align-items: center;
     justify-content: space-around;
+    margin-top: .2rem;
+}
+
+.header-info h3 {
+    font-size: 20px;
+    font-weight: 800;
 }
 
 .header-info > * {
@@ -84,7 +177,9 @@ input {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
+    margin-left: 1rem;
 }
+
 
 .welcome-section {
     display: flex;
@@ -94,14 +189,25 @@ input {
 }
 
 .welcome-section img {
-    width: 70px;
-    height: 70px;
+    width: 80px;
+    height: 80px;
 }
 
 .name-section {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    margin-top: .2rem;
+}
+
+.name-section h5 {
+    font-size: 14px;
+    margin-left: .1rem;
+}
+
+.name-section h3 {
+    font-size: 26px;
+    font-weight: 800;
 }
 
 .btns {
@@ -113,12 +219,21 @@ input {
 }
 
 .btns > * {
-    background-color: blue;
+    background-color: #1992d4;
     color: white;
     padding: .6rem 2rem;
     border: none;
     border-radius: 50px;
     margin-left: 2rem;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 900;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+button:hover {
+    filter: brightness(0.9);
+    transition: .5s;
 }
 
 svg, img {
@@ -143,7 +258,8 @@ img {
 .main-container {
     display: grid;
     grid-template-columns: 2fr 1fr;
-    background-color: purple;
+    background-color: #e8e8e8;
+    z-index: 1;
 }
 
 .side-container {
@@ -155,15 +271,61 @@ img {
     border: 1px solid white;
 }
 
-.projects {
+.projects h2 {
+    padding: 1rem 0 0 1rem;
+    color: black;
+}
+
+.cards {
     display: grid;
     grid-template-columns: 1fr 1fr;
 }
 
 .card {
-    background-color: brown;
-    border: 1px solid black;
-    width: 80%;
-    height: 60%;
+    background-color: white;
     margin: 1rem;
+    padding: 1.2rem;
+    position: relative;
+    border-radius: 10px;
+    box-shadow: 0 4px 4px 4px rgba(0, 0, 0, 0.2);
+}
+
+.card::before {
+    content: '';
+    height: 102%;
+    width: 10px;
+    position: absolute;
+    top: -1%;
+    left: -1%;
+    background-color: orange;
+    border-radius: 10px 0 0 10px;
+}
+
+.card span {
+    display: block;
+    font-weight: 800;
+    font-size: 20px;
+    color: black;
+}
+
+.card p {
+    color: gray;
+}
+
+.card-svg {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 18px;
+    padding: 1.8rem .6rem .2rem 0;
+}
+
+.card-svg svg {
+    width: 26px;
+    height: 26px;
+}
+ 
+.share-svg {
+    transform: rotate(-90deg);
 }
