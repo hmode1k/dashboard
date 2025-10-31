@@ -4,23 +4,22 @@
     box-sizing: border-box;
 }
 
-html {
-    height: 100%;
-}
-
-body {
+.main-grid {
     display: grid;
     grid-template-columns: 300px 1fr;
-    background-color: red;
-    height: 100%;
+    min-height: 100vh;
 }
 
 aside {
-        height: 100%;
         background-color: #1992d4;
         color: white;
         font-family: 'Roboto', sans-serif;
         font-weight: 800;
+        overflow-y: hidden;
+}
+
+aside, main {
+    align-self: stretch;
 }
 
 .aside-header {
@@ -35,19 +34,22 @@ aside {
 
 .aside-header:hover{
     color: #e8e8e8;
-    transition: .5s;
+    transition: .2s;
     fill: #e8e8e8;
 }
 .aside-header:hover *{
     color: #e8e8e8;
-    transition: .5s;
+    transition: .2s;
     fill: #e8e8e8;
 }
 
+.flex-container {
+    height: 100%;
+}
 
 aside ul li:hover * {
     color: #e8e8e8;
-    transition: .5s;
+    transition: .2s;
     fill: #e8e8e8;
 }
 
@@ -68,7 +70,7 @@ aside ul {
     align-items: flex-start;
     padding: 1rem;
     width: 100%;
-    gap: 12px;
+    gap: 16px;
 }
 
 .settings {
@@ -115,7 +117,7 @@ header {
 
 header svg:hover {
     opacity: 0.6;
-    transition: .5s;
+    transition: .2s;
 }
 
 header img {
@@ -251,8 +253,6 @@ img {
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
-    height: 100%;
-    gap: 16px;
 }
 
 .main-container {
@@ -267,13 +267,14 @@ img {
     flex-direction: column;
     justify-content: space-around;
     align-items: center;
-    gap: 4rem;
-    border: 1px solid white;
+    gap: 2rem;
 }
 
 .projects h2 {
     padding: 1rem 0 0 1rem;
     color: black;
+    font-family: 'Roboto',sans-serif;
+    font-weight: 600;
 }
 
 .cards {
@@ -284,7 +285,7 @@ img {
 .card {
     background-color: white;
     margin: 1rem;
-    padding: 1.2rem;
+    padding: 1.2rem 1.2rem 1.2rem 1.4rem;
     position: relative;
     border-radius: 10px;
     box-shadow: 0 4px 4px 4px rgba(0, 0, 0, 0.2);
@@ -292,17 +293,18 @@ img {
 
 .card::before {
     content: '';
-    height: 102%;
+    height: 100%;
     width: 10px;
     position: absolute;
-    top: -1%;
-    left: -1%;
+    top: 0;
+    left: 0;
     background-color: orange;
     border-radius: 10px 0 0 10px;
 }
 
 .card span {
     display: block;
+    font-family: 'Roboto',sans-serif;
     font-weight: 800;
     font-size: 20px;
     color: black;
@@ -310,6 +312,9 @@ img {
 
 .card p {
     color: gray;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 600;
+    line-height: 1.4;
 }
 
 .card-svg {
@@ -325,7 +330,90 @@ img {
     width: 26px;
     height: 26px;
 }
+
+.card-svg svg:hover {
+    opacity: 0.6;
+    transition: .2s;
+}
  
 .share-svg {
     transform: rotate(-90deg);
+}
+
+.announcments {
+    padding: 1rem 1.2rem 0 1rem;
+    color: black;
+    font-family: 'Roboto',sans-serif;
+    font-weight: 600;
+}
+
+.announcments-section {
+    background-color: white;
+    border-radius: 10px;
+    margin-top: .9rem;
+    box-shadow: 0 4px 4px 4px rgba(0, 0, 0, 0.2);
+}
+
+.announcment {
+    padding: 2.2rem;
+}
+
+.announcment span {
+    display: block;
+    font-family: 'Roboto',sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    color: black;
+    margin-bottom: .2rem;
+}
+
+.announcment p {
+    color: gray;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.trending {
+    width: 100%;
+    padding: 0 1rem 0 1rem;
+}
+
+.trending h2 {
+    padding: 1rem 0 0 0;
+    color: black;
+    font-family: 'Roboto',sans-serif;
+    font-weight: 600;
+}
+
+.trends {
+    background-color: white;
+    border-radius: 10px;
+    margin-top: .9rem;
+    box-shadow: 0 4px 4px 4px rgba(0, 0, 0, 0.2);
+}
+
+.trend {
+    padding: 1rem;
+}
+
+.trend img {
+    width: 50px;
+    height: 50px;
+}
+
+.trend h3, h5 {
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.trend h5 {
+    color: gray;
+}
+
+hr {
+    width: 80%;
+    margin-left: 10%;
+    color: darkgray;
+    opacity: 0.6;
 }
